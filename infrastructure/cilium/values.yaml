@@ -1,0 +1,5 @@
+ipam:
+  mode: kubernetes
+
+image:
+  pullPolicy: IfNotPresent

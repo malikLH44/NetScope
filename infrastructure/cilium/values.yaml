@@ -3,3 +3,12 @@ ipam:
 
 image:
   pullPolicy: IfNotPresent
+
+hubble:
+  enabled: true
+
+  relay:
+    enabled: true
+
+  ui:
+    enabled: true

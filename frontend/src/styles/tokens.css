@@ -1,4 +1,5 @@
-﻿:root {
+﻿
+:root {
   /* Brand */
   --color-navy-950: #101e2d;
   --color-navy-900: #172b3d;
@@ -32,7 +33,6 @@
   --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Cascadia Code", "Consolas", monospace;
 
-  /* Font sizes */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -64,8 +64,26 @@
   --shadow-lg: 0 12px 32px rgba(16, 30, 45, 0.12);
 
   /* Layout */
-  --sidebar-width: 248px;
-  --topbar-height: 64px;
+  --ribbon-width: 44px;
+  --explorer-width: 224px;
+  --tabbar-height: 36px;
+  --statusbar-height: 24px;
+  --inspector-width: 288px;
+
+  /* Dark workspace */
+  --on-dark: #c3d0db;
+  --on-dark-muted: #8299aa;
+  --on-dark-line: rgba(255, 255, 255, 0.08);
+  --on-dark-hover: rgba(255, 255, 255, 0.06);
+
+  --canvas-bg: var(--color-navy-950);
+  --canvas-dot: rgba(255, 255, 255, 0.055);
+
+  /* Architecture layers */
+  --node-cluster: var(--color-cyan-400);
+  --node-ingest: var(--color-teal-400);
+  --node-serve: #7fa8c9;
+  --node-monitor: #8299aa;
 
   /* Motion */
   --transition-fast: 140ms ease;

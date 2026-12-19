@@ -1,24 +1,34 @@
-﻿import './App.css'
+﻿import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { navigationItems } from './app/navigation'
+import AppLayout from './layouts/AppLayout'
+import OverviewPage from './pages/OverviewPage'
+import PlaceholderPage from './pages/PlaceholderPage'
+import './App.css'
+
+const moduleItems = navigationItems.filter((item) => item.path !== '/')
 
 function App() {
   return (
-    <main className="app-placeholder">
-      <div className="app-placeholder__content">
-        <span className="app-placeholder__label">
-          NETWORK OBSERVABILITY PLATFORM
-        </span>
-
-        <h1>NetScope</h1>
-
-        <p>
-          Kubernetes Network Observability &amp; Security Platform
-        </p>
-
-        <span className="app-placeholder__status">
-          Frontend initialization
-        </span>
-      </div>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<OverviewPage />} />
+          {moduleItems.map((item) => (
+            <Route
+              key={item.path}
+              path={item.path.slice(1)}
+              element={
+                <PlaceholderPage
+                  title={item.label}
+                  description={item.description}
+                />
+              }
+            />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
